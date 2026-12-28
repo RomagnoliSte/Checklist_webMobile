@@ -8,46 +8,7 @@ Sistema completo de **Checklist Veicular** estruturado em **Monorepo (npm worksp
 
 ## 1. Arquitetura e Estrutura do Projeto
 
-O projeto segue os princípios **SOLID** (serviços e rotas segmentados por subdomínio, interfaces de repositório segregadas em `contracts.ts` e injeção de dependências centralizada no *Composition Root* `apps/api/src/container.ts`).
-
-```text
-├── apps/
-│   ├── api/                                  # @checklist/api — Backend REST API (Express 5 + TypeScript)
-│   │   ├── database/migrations/              # Migrations SQL idempotentes para MySQL 8 (001 a 004)
-│   │   ├── docs/API_CONTRACTS.md             # Documentação dos endpoints REST (/api/v1)
-│   │   └── src/
-│   │       ├── config/env.ts                 # Variáveis de ambiente e seleção de drivers
-│   │       ├── container.ts                  # Composition Root (injeção de dependências)
-│   │       ├── database/                     # Pool MySQL2 e executor de migrations
-│   │       ├── middleware/                   # Validação de acesso ao módulo e tratamento de erros
-│   │       ├── repositories/                 # Contratos segregados (contracts.ts) + adapters File/Memory e MySQL
-│   │       ├── routes/                       # Routers modulares (public, vehicle, template, checklist, integration)
-│   │       ├── services/                     # Serviços de domínio (execution, photo, public, import, retention, storage, token, image-validator)
-│   │       └── workers/retention.worker.ts   # Rotina agendada (cron) de limpeza de checklists expirados
-│   ├── web/                                  # @checklist/web — React 19 + Vite + TypeScript + Tailwind CSS
-│   │   └── src/
-│   │       ├── components/                   # Componentes de dashboard, execução, cadastro, link público e admin
-│   │       ├── hooks/                        # Hooks de domínio (ex.: useChecklistExecution)
-│   │       ├── pages/                        # Telas: Dashboard, Novo Checklist, Execução, Link Público, Admin Modelos e Admin Importação OS
-│   │       └── services/                     # Cliente HTTP e compressão de imagens no navegador
-│   └── mobile/                               # @checklist/mobile — Expo SDK 58 + React Native + NativeWind
-│       └── src/
-│           ├── components/                   # Componentes nativos alinhados ao Design System
-│           ├── hooks/                        # Hooks de domínio (useChecklistExecution)
-│           ├── screens/                      # Telas: Dashboard, Novo Checklist e Execução
-│           └── services/                     # Cliente HTTP e captura/compressão de fotos (câmera/galeria)
-├── packages/
-│   └── shared/                               # @checklist/shared — Código compartilhado entre API, Web e Mobile
-│       └── src/
-│           ├── api/client.ts                 # Cliente HTTP tipado (createChecklistApiClient)
-│           ├── business-rules/validation.ts  # Validações de conclusão, respostas por tipo, token e retenção
-│           ├── schemas/checklist.schemas.ts  # Schemas Zod de entrada e saída
-│           ├── tokens/                       # Design Tokens e Preset Tailwind/NativeWind
-│           ├── types/database.ts             # Tipos e interfaces espelhando o banco de dados
-│           └── utils/phone.ts                # Máscara e normalização de telefone BR
-├── docker-compose.yml                        # Serviço MySQL 8.0 pronto para desenvolvimento local
-└── package.json                              # Scripts globais do monorepo
-```
+O projeto segue os princípios **SOLID** 
 
 ---
 
