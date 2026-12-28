@@ -1,0 +1,25 @@
+{
+  "name": "checklist-veicular",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Monorepo do módulo Checklist Veicular",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=@checklist/api",
+    "dev:web": "npm run dev --workspace=@checklist/web",
+    "dev:mobile": "npm run start --workspace=@checklist/mobile",
+    "db:migrate": "npm run build:api && npm run db:migrate --workspace=@checklist/api",
+    "build:shared": "npm run build --workspace=@checklist/shared",
+    "build:api": "npm run build --workspace=@checklist/api",
+    "build:web": "npm run build --workspace=@checklist/web",
+    "build": "npm run build:shared && npm run build:api && npm run build:web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

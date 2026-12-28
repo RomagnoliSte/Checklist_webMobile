@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Checklist Veicular",
+    "slug": "checklist-veicular",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Necessário para fotografar os veículos e registrar avarias no checklist.",
+        "NSPhotoLibraryUsageDescription": "Necessário para anexar fotos da galeria ao checklist veicular."
+      }
+    },
+    "android": {
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Permitir acesso à câmera para fotografar o veículo no checklist.",
+          "photosPermission": "Permitir acesso à galeria para anexar fotos ao checklist."
+        }
+      ]
+    ]
+  }
+}
+

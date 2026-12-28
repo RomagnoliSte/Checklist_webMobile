@@ -1,0 +1,50 @@
+{
+  "name": "@checklist/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/tokens/design-tokens.d.ts",
+      "import": "./dist/tokens/design-tokens.js"
+    },
+    "./tailwind-preset": {
+      "types": "./dist/tokens/tailwind-preset.d.ts",
+      "import": "./dist/tokens/tailwind-preset.js",
+      "require": "./tailwind.preset.cjs"
+    },
+    "./types": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/types/index.js"
+    },
+    "./schemas": {
+      "types": "./dist/schemas/checklist.schemas.d.ts",
+      "import": "./dist/schemas/checklist.schemas.js"
+    },
+    "./business-rules": {
+      "types": "./dist/business-rules/validation.d.ts",
+      "import": "./dist/business-rules/validation.js"
+    },
+    "./api": {
+      "types": "./dist/api/client.d.ts",
+      "import": "./dist/api/client.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}
+
