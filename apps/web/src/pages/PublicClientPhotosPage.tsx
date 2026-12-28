@@ -291,7 +291,6 @@ export function PublicClientPhotosPage() {
   const handleFinalize = async () => {
     if (!token || !data || !canEdit) return;
 
-    // Verifica se todas as fotos obrigatórias foram enviadas
     const missing = data.itens_foto.filter((item) => item.fotos.length === 0);
     if (missing.length > 0) {
       setMissingHighlightIds(new Set(missing.map((m) => m.cod_item_categoria)));
@@ -367,7 +366,6 @@ export function PublicClientPhotosPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface">
-      {/* Hidden native camera/gallery file pickers */}
       <input
         ref={fileInputRef}
         type="file"
@@ -396,10 +394,8 @@ export function PublicClientPhotosPage() {
         }}
       />
 
-      {/* Workshop Branding & Welcoming Header */}
       <header className="bg-light-surface-container-lowest border-b border-light-outline-variant">
         <div className="max-w-md md:max-w-3xl lg:max-w-5xl mx-auto px-page-margin md:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-md">
-          {/* Top Row: Workshop Brand + Desktop Vehicle Pill & Progress Pill */}
           <div className="flex items-center justify-between gap-gutter-sm lg:gap-gutter-md">
             <div className="flex items-center gap-gutter-sm">
               <div className="w-9 h-9 lg:w-10 lg:h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
@@ -421,7 +417,6 @@ export function PublicClientPhotosPage() {
             </div>
 
             <div className="flex items-center gap-gutter-md">
-              {/* Desktop Vehicle Info Pill */}
               <div className="hidden lg:flex rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm items-center gap-gutter-sm">
                 <span
                   className="material-symbols-outlined text-[20px] text-light-primary shrink-0"
@@ -455,7 +450,6 @@ export function PublicClientPhotosPage() {
             </div>
           </div>
 
-          {/* Welcoming Title + Mobile/Tablet Vehicle Info */}
           <div className="flex flex-col gap-gutter-sm">
             <h1 className="font-headline text-headline-md lg:text-headline-lg text-light-on-surface text-balance">
               {isFinalized
@@ -485,13 +479,11 @@ export function PublicClientPhotosPage() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main
         className={`flex-1 w-full max-w-md md:max-w-3xl lg:max-w-5xl mx-auto px-page-margin md:px-gutter-lg lg:px-gutter-xl py-gutter-lg lg:py-gutter-xl flex flex-col gap-gutter-md lg:gap-gutter-lg ${
           canEdit ? 'pb-28 lg:pb-gutter-xl' : ''
         }`}
       >
-        {/* Finalized Confirmation Banner */}
         {isFinalized && (
           <section
             role="status"
@@ -515,7 +507,6 @@ export function PublicClientPhotosPage() {
           </section>
         )}
 
-        {/* Expired Banner */}
         {isExpired && (
           <section
             role="alert"
@@ -530,7 +521,6 @@ export function PublicClientPhotosPage() {
           </section>
         )}
 
-        {/* Step-by-Step Photo Cards (1 col mobile, 2 cols tablet, 3 cols desktop) */}
         <section
           aria-label="Fotos solicitadas"
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch"
@@ -641,7 +631,6 @@ export function PublicClientPhotosPage() {
           })}
         </section>
 
-        {/* Optional Extra / Damage Photos Section (max 5 — does not block ) */}
         {(canEdit || fotosExtras.length > 0) && (
           <section
             aria-label="Fotos adicionais e avarias"
@@ -783,7 +772,6 @@ export function PublicClientPhotosPage() {
           </section>
         )}
 
-        {/* Optional Additional Notes + Desktop Submit Row */}
         {(canEdit || (data.observacao && data.observacao.trim().length > 0)) && (
           <section className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md lg:gap-gutter-lg">
             <div className="flex-1 flex flex-col gap-gutter-xs">
@@ -826,7 +814,6 @@ export function PublicClientPhotosPage() {
         )}
       </main>
 
-      {/* Fixed Bottom Action Bar (Mobile & Tablet) */}
       {canEdit && (
         <footer className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant">
           <div className="max-w-md md:max-w-3xl mx-auto px-page-margin md:px-gutter-lg py-gutter-md">
@@ -847,7 +834,6 @@ export function PublicClientPhotosPage() {
         </footer>
       )}
 
-      {/* Toast Notification */}
       <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
     </div>
   );

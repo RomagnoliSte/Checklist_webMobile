@@ -133,7 +133,6 @@ export function RequiredPhotosTab({
       aria-label="Fotos Obrigatórias"
       className="flex flex-col gap-gutter-md"
     >
-      {/* Hidden native camera/gallery file picker */}
       <input
         ref={fileInputRef}
         type="file"
@@ -149,7 +148,6 @@ export function RequiredPhotosTab({
         }}
       />
 
-      {/* Summary Header */}
       <div className="flex items-center justify-between gap-gutter-sm">
         <p className="font-body text-body-md text-light-on-surface-variant">
           Capture os {totalRequired} ângulos obrigatórios para validação da vistoria.

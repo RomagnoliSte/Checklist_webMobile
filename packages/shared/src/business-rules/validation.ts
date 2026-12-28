@@ -25,10 +25,6 @@ export interface ValidacaoRespostaResultado {
 
 export type ValidadorTipoRespostaFn = (texto: string) => ValidacaoRespostaResultado;
 
-/**
- * Estratégias de validação por tipo de resposta (Open/Closed Principle):
- * novos tipos podem ser adicionados no mapa sem alterar a função orquestradora.
- */
 export const VALIDADORES_TIPO_RESPOSTA: Record<TipoRespostaItem, ValidadorTipoRespostaFn> = {
   SIM_NAO: (texto) => {
     const upper = texto.toUpperCase();
@@ -69,10 +65,6 @@ export const VALIDADORES_TIPO_RESPOSTA: Record<TipoRespostaItem, ValidadorTipoRe
   }),
 };
 
-/**
- * Verifica se o checklist possui vínculo efetivo com OS ou Orçamento.
- * NULL ou -1 indica ausência de vínculo.
- */
 export function hasVinculoOsOuOrcamento(
   checklist: Pick<Checklist, 'cod_os' | 'cod_orcamento'>,
 ): boolean {
@@ -84,19 +76,12 @@ export function hasVinculoOsOuOrcamento(
   return temOs || temOrcamento;
 }
 
-/**
- * Todo item com foto_obrigatoria = 'S' ou tipo_resposta = 'FOTO'
- * exige pelo menos 1 foto vinculada para concluir.
- */
 export function isItemFotoObrigatoria(
   item: Pick<ItemCategoriaChecklist, 'foto_obrigatoria' | 'tipo_resposta'>,
 ): boolean {
   return item.foto_obrigatoria === 'S' || item.tipo_resposta === 'FOTO';
 }
 
-/**
- * Fotos livres possuem cod_item_categoria NULL ou -1 e não bloqueiam conclusão.
- */
 export function isFotoLivre(foto: Pick<FotoChecklist, 'cod_item_categoria'>): boolean {
   return (
     foto.cod_item_categoria === null ||
@@ -105,9 +90,6 @@ export function isFotoLivre(foto: Pick<FotoChecklist, 'cod_item_categoria'>): bo
   );
 }
 
-/**
- * Checklists CONCLUIDO, IMPORTADO ou CANCELADO ficam travados para edição.
- */
 export function isChecklistEditavel(situacao: SituacaoChecklist): boolean {
   return (
     situacao === 'RASCUNHO' ||
@@ -116,10 +98,6 @@ export function isChecklistEditavel(situacao: SituacaoChecklist): boolean {
   );
 }
 
-/**
- * Valida se uma resposta informada é compatível com o tipo_resposta do item.
- * Delega ao mapa extensível VALIDADORES_TIPO_RESPOSTA (Open/Closed Principle).
- */
 export function validarRespostaPorTipo(
   tipoResposta: TipoRespostaExecucao,
   resposta: string | null | undefined,
@@ -146,10 +124,6 @@ export function validarRespostaPorTipo(
   return validator(texto);
 }
 
-/**
- * No link público, somente checklists APENAS_FOTOS em AGUARDANDO_CLIENTE
- * com token ativo (não revogado e dentro do prazo) aceitam envio de fotos e finalização.
- */
 export function isTokenPublicoAtivo(
   checklist: Pick<
     Checklist,
@@ -204,13 +178,6 @@ export interface ResultadoValidacaoConclusao {
   motivosBloqueio: string[];
 }
 
-/**
- * Valida se o checklist atende a todos os critérios para ser concluído:
- * 1. Todos os itens com foto obrigatória possuem pelo menos 1 foto vinculada.
- * 2. Em checklists completos, todos os itens com tipo_resposta configurado
- *    (SIM_NAO, CONFORME_NAO_CONFORME, TEXTO) possuem resposta válida.
- *    Itens com tipo_resposta = NULL são informativos e não exigem resposta.
- */
 export function validarConclusaoChecklist(
   checklist: Pick<Checklist, 'situacao' | 'cod_veiculo_cliente' | 'tipo_checklist'>,
   categorias: CategoriaComItens[],
@@ -284,21 +251,12 @@ export function validarConclusaoChecklist(
   };
 }
 
-/**
- * Verifica se o checklist está elegível para importação no MECAUTO / AUTOSERV.
- * Exige situacao = 'CONCLUIDO' e ausência de vínculo com OS ou Orçamento.
- */
 export function isElegivelParaImportacao(
   checklist: Pick<Checklist, 'situacao' | 'cod_os' | 'cod_orcamento'>,
 ): boolean {
   return checklist.situacao === 'CONCLUIDO' && !hasVinculoOsOuOrcamento(checklist);
 }
 
-/**
- * Exclusão automática após o prazo de retenção (10 dias):
- * Somente checklists não concluídos (não CONCLUIDO e não IMPORTADO)
- * e sem vínculo com orçamento ou ordem de serviço.
- */
 export function isElegivelParaExclusaoAutomatica(
   checklist: Pick<Checklist, 'criado_em' | 'cod_os' | 'cod_orcamento' | 'situacao'>,
   agora: Date = new Date(),
@@ -321,10 +279,6 @@ export function isElegivelParaExclusaoAutomatica(
   return idadeMs > diasRetencao * MS_POR_DIA;
 }
 
-/**
- * Calcula quantos dias restam antes da exclusão automática.
- * Retorna null se o checklist está protegido (concluído/importado ou vinculado a OS/Orçamento).
- */
 export function calcularDiasParaExpiracao(
   checklist: Pick<Checklist, 'criado_em' | 'cod_os' | 'cod_orcamento' | 'situacao'>,
   agora: Date = new Date(),
@@ -347,9 +301,6 @@ export function calcularDiasParaExpiracao(
   return Math.max(0, Math.ceil(restanteMs / MS_POR_DIA));
 }
 
-/**
- * Calcula estatísticas de progresso para o cabeçalho da execução e cards do Dashboard.
- */
 export function calcularProgressoChecklist(
   categorias: Array<{ itens: ItemComFotos[] }>,
   fotosLivres: FotoChecklist[] = [],

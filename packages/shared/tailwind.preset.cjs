@@ -1,7 +1,3 @@
-/**
- * CommonJS Tailwind / NativeWind Preset para compatibilidade direta com
- * Metro Bundler (Expo / NativeWind) e Tailwind config CJS.
- */
 module.exports = {
   theme: {
     extend: {

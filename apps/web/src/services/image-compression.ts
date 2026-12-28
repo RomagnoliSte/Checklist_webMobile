@@ -6,10 +6,6 @@ export interface CompressImageOptions {
   initialQuality?: number;
 }
 
-/**
- * Comprime imagens no navegador antes do upload para a API (essencial para 4G/Wi-Fi
- * instável em oficinas e no link público APENAS_FOTOS do cliente final).
- */
 export async function compressChecklistPhotoWeb(
   file: File,
   options: CompressImageOptions = {},

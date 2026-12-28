@@ -4,7 +4,6 @@ import dotenv from 'dotenv';
 
 const apiRootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-// Carrega apps/api/.env (quando existir) antes de ler process.env
 dotenv.config({ path: path.join(apiRootDir, '.env') });
 
 export type DbDriver = 'mysql' | 'file' | 'memory';

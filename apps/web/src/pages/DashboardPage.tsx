@@ -83,7 +83,6 @@ export function DashboardPage() {
     setToast({ message, variant });
   }, []);
 
-  // Valida licença do módulo ao carregar o módulo
   useEffect(() => {
     let cancelled = false;
     apiClient.acesso
@@ -106,7 +105,6 @@ export function DashboardPage() {
     };
   }, []);
 
-  // Debounce leve para busca instantânea conforme o usuário digita
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setAppliedSearch(searchInput);
@@ -190,7 +188,6 @@ export function DashboardPage() {
     }
   };
 
-  // Tela de bloqueio caso cod_cicom não possua licença ativa no sistema
   if (acessoBloqueadoMsg) {
     return (
       <div className="min-h-screen flex flex-col bg-light-surface">
@@ -220,16 +217,13 @@ export function DashboardPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface">
-      {/* Top Application Header */}
       <DashboardHeader
         codCicom={licenca?.cod_cicom ?? ACTIVE_COD_CICOM}
         oficinaNome="Inspeção & Vistoria Automotiva"
         onNovoChecklist={handleNovoChecklist}
       />
 
-      {/* Main Dashboard Content */}
       <main className="flex-1 w-full max-w-7xl mx-auto px-page-margin md:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
-        {/* Page Title & Summary Bar */}
         <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
           <div className="flex flex-col gap-gutter-xs">
             <h1 className="font-headline text-headline-md md:text-headline-lg text-light-on-surface">
@@ -250,9 +244,7 @@ export function DashboardPage() {
           </div>
         </section>
 
-        {/* Filters & Search Section */}
         <section aria-label="Filtros e busca" className="flex flex-col gap-gutter-md">
-          {/* Search Bar */}
           <form
             role="search"
             onSubmit={handleSearchSubmit}
@@ -281,7 +273,6 @@ export function DashboardPage() {
             </button>
           </form>
 
-          {/* Horizontal Scrollable Filter Pills */}
           <div
             role="group"
             aria-label="Filtrar por status"
@@ -308,7 +299,6 @@ export function DashboardPage() {
           </div>
         </section>
 
-        {/* Error State */}
         {errorMsg && (
           <div
             role="alert"
@@ -330,7 +320,6 @@ export function DashboardPage() {
           </div>
         )}
 
-        {/* Loading Skeletons */}
         {loading ? (
           <section
             aria-label="Carregando checklists"
@@ -354,7 +343,6 @@ export function DashboardPage() {
             ))}
           </section>
         ) : checklists.length > 0 ? (
-          /* Checklist Cards Grid (Stacked on mobile, 2 cols on tablet, 3 cols on desktop) */
           <section
             aria-label="Lista de checklists"
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch"
@@ -371,7 +359,6 @@ export function DashboardPage() {
             ))}
           </section>
         ) : (
-          /* Empty State */
           <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm">
             <span
               className="material-symbols-outlined text-[36px] text-light-secondary"
@@ -397,10 +384,8 @@ export function DashboardPage() {
         )}
       </main>
 
-      {/* Modal de Visualização PDF */}
       <PdfPreviewModal checklist={pdfChecklist} onClose={() => setPdfChecklist(null)} />
 
-      {/* Toast Notification */}
       <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
     </div>
   );

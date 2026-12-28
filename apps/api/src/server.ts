@@ -27,7 +27,6 @@ export function createApp(container: AppContainer = createAppContainer()) {
   app.use(cors({ origin: env.corsOrigin }));
   app.use(express.json({ limit: '2mb' }));
 
-  // Servir uploads locais (compartilhados entre Web e App Mobile)
   app.use('/uploads', express.static(env.localUploadDir));
 
   app.get('/health', async (_req, res) => {

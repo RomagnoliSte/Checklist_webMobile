@@ -17,10 +17,6 @@ import type { ChecklistExecutionService } from './checklist-execution.service.js
 import type { AdicionarFotoInput, ChecklistPhotoService } from './checklist-photo.service.js';
 import type { TokenService } from './token.service.js';
 
-/**
- * Responsabilidade única: gestão de links externos e fluxo público do cliente final
- * (geração/revogação de token, visualização simplificada, fotos obrigatórias + extras e finalização).
- */
 export class PublicChecklistService {
   constructor(
     private readonly licenses: LicenseRepository,

@@ -27,7 +27,6 @@ export function DashboardHeader({
   return (
     <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-lg lg:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
-        {/* Left: App Logo & Workshop Badge (CODIGO CICOM) */}
         <div className="flex flex-wrap items-center gap-gutter-md">
           <Link
             to="/"
@@ -64,7 +63,6 @@ export function DashboardHeader({
           </span>
         </div>
 
-        {/* Center/Right: Admin Web Navigation + Primary CTA */}
         <div className="flex flex-wrap items-center gap-gutter-md">
           <nav
             aria-label="Navegação principal"

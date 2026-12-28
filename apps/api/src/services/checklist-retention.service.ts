@@ -5,10 +5,6 @@ import {
 import type { RetentionRepository } from '../repositories/contracts.js';
 import type { StorageService } from './storage.service.js';
 
-/**
- * Responsabilidade única: política de retenção e exclusão automática de checklists
- * não concluídos e sem vínculo após o prazo configurado, removendo também as mídias.
- */
 export class ChecklistRetentionService {
   constructor(
     private readonly retentionRepo: RetentionRepository,

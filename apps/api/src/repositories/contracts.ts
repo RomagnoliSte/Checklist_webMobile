@@ -33,11 +33,6 @@ export interface CreateChecklistPersistenceInput {
   expira_acesso_em: string | null;
 }
 
-/**
- * Interfaces segregadas por responsabilidade (Interface Segregation Principle):
- * cada serviço/middleware depende apenas do recorte que realmente utiliza.
- */
-
 export interface LicenseRepository {
   obterLicencaModulo(codCicom: number): Promise<ModuloChecklistAcesso | null>;
 }
@@ -167,9 +162,6 @@ export interface RetentionRepository {
   excluirChecklistCascata(codCicom: number, codChecklist: number): Promise<void>;
 }
 
-/**
- * Contrato composto implementado pelos adapters completos de persistência (MySQL / File / Memory).
- */
 export interface ChecklistRepository
   extends LicenseRepository,
     VehicleRepository,

@@ -94,7 +94,6 @@ export function NovoChecklistScreen({
   const [modelos, setModelos] = useState<ModeloChecklistCompleto[]>([]);
   const [selectedModeloId, setSelectedModeloId] = useState<number | null>(null);
 
-  // Veículo e Cliente
   const [placa, setPlaca] = useState('');
   const [marcaModelo, setMarcaModelo] = useState('');
   const [kmInput, setKmInput] = useState('');
@@ -104,14 +103,11 @@ export function NovoChecklistScreen({
   const [foundInRegistry, setFoundInRegistry] = useState(false);
   const [searchingPlate, setSearchingPlate] = useState(false);
 
-  // Tipo de Vistoria
   const [finalidade, setFinalidade] = useState<FinalidadeChecklist>('ENTRADA');
 
-  // Vínculo com OS / Orçamento
   const [osLinked, setOsLinked] = useState(true);
   const [osInput, setOsInput] = useState('');
 
-  // Modo de Preenchimento
   const [fillMode, setFillMode] = useState<FillMode>('workshop');
 
   const [submitting, setSubmitting] = useState(false);
@@ -284,7 +280,6 @@ export function NovoChecklistScreen({
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       className="flex-1 bg-light-surface"
     >
-      {/* Sticky Task Flow Header */}
       <View className="bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-sm flex-row items-center justify-between gap-gutter-sm">
         <View className="flex-row items-center gap-gutter-sm flex-1">
           <Pressable
@@ -316,7 +311,6 @@ export function NovoChecklistScreen({
         </View>
       </View>
 
-      {/* Main Scrollable Form */}
       <ScrollView
         className="flex-1"
         contentContainerStyle={{ padding: 16, paddingBottom: 32, gap: 16 }}
@@ -335,7 +329,6 @@ export function NovoChecklistScreen({
           </View>
         ) : null}
 
-        {/* Section 1: Veículo e Cliente */}
         <View className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md gap-gutter-md">
           <View className="flex-row items-center justify-between gap-gutter-sm">
             <View className="flex-row items-center gap-gutter-sm">
@@ -362,7 +355,6 @@ export function NovoChecklistScreen({
             ) : null}
           </View>
 
-          {/* Placa + Buscar */}
           <View className="gap-gutter-xs">
             <Text className="text-label-lg font-semibold text-light-on-surface">
               Placa do Veículo
@@ -501,7 +493,6 @@ export function NovoChecklistScreen({
           </View>
         </View>
 
-        {/* Section 2: Tipo de Vistoria */}
         <View className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md gap-gutter-md">
           <View className="flex-row items-center gap-gutter-sm">
             <MaterialIcons
@@ -561,7 +552,6 @@ export function NovoChecklistScreen({
           </View>
         </View>
 
-        {/* Section 3: Vínculo com OS / Orçamento */}
         <View className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md gap-gutter-md">
           <View className="flex-row items-center gap-gutter-sm">
             <MaterialIcons
@@ -640,7 +630,6 @@ export function NovoChecklistScreen({
           )}
         </View>
 
-        {/* Section 4: Quem vai preencher? */}
         <View className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md gap-gutter-md">
           <View className="flex-row items-center gap-gutter-sm">
             <MaterialIcons
@@ -767,7 +756,6 @@ export function NovoChecklistScreen({
         </View>
       </ScrollView>
 
-      {/* Fixed Bottom CTA */}
       <View className="bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-md">
         <Pressable
           accessibilityRole="button"

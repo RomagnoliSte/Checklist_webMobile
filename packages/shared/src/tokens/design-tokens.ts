@@ -1,9 +1,4 @@
-/**
- * Design Tokens Compartilhados (Web + Mobile) — Módulo Checklist Veicular.
- */
-
 export const themeColors = {
-  // Status Operacionais e Alertas
   'status-progress': '#0369A1',
   'on-status-progress': '#FFFFFF',
   'status-progress-bg': '#E0F2FE',
@@ -27,7 +22,6 @@ export const themeColors = {
   'badge-neutral-bg': '#EFF1F3',
   'on-badge-neutral-bg': '#3A485B',
 
-  // Marca & Ação (Light Theme)
   'light-primary': '#00142F',
   'light-on-primary': '#FFFFFF',
   'light-primary-container': '#0F294A',
@@ -48,7 +42,6 @@ export const themeColors = {
   'light-error-container': '#FFDAD6',
   'light-on-error-container': '#93000A',
 
-  // Superfícies, Texto e Bordas
   'light-background': '#F7F9FB',
   'light-on-background': '#191C1E',
   'light-surface': '#F7F9FB',

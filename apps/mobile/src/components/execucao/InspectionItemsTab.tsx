@@ -144,15 +144,12 @@ export function InspectionItemsTab({
   const [openNotes, setOpenNotes] = useState<Record<number, boolean>>({});
   const [noteDrafts, setNoteDrafts] = useState<Record<number, string>>({});
 
-  // Adicionar categoria manual
   const [addingCategory, setAddingCategory] = useState(false);
   const [newCategoryTitle, setNewCategoryTitle] = useState('');
 
-  // Renomear categoria
   const [renamingCatId, setRenamingCatId] = useState<number | null>(null);
   const [renameCatDraft, setRenameCatDraft] = useState('');
 
-  // Adicionar item manual em uma categoria
   const [addingItemCatId, setAddingItemCatId] = useState<number | null>(null);
   const [newItemDesc, setNewItemDesc] = useState('');
   const [newItemTipo, setNewItemTipo] = useState<TipoRespostaExecucao>('CONFORME_NAO_CONFORME');
@@ -253,7 +250,6 @@ export function InspectionItemsTab({
             key={cat.cod_categoria_checklist}
             className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden"
           >
-            {/* Category Header */}
             <View
               className={`px-gutter-md py-gutter-md bg-light-surface-container-low gap-gutter-sm ${
                 isExpanded ? 'border-b border-light-outline-variant' : ''
@@ -381,7 +377,6 @@ export function InspectionItemsTab({
               )}
             </View>
 
-            {/* Category Items */}
             {isExpanded ? (
               <View>
                 {cat.itens.length === 0 ? (
@@ -410,7 +405,6 @@ export function InspectionItemsTab({
                     });
                   };
 
-                  // Item FOTO: exibido apenas de forma informativa orientando usar a aba de Fotos Obrigatórias
                   if (item.tipo_resposta === 'FOTO') {
                     const hasPhoto = item.fotos.length > 0;
                     return (
@@ -712,7 +706,6 @@ export function InspectionItemsTab({
                   );
                 })}
 
-                {/* Adicionar Item Manual na Categoria */}
                 {editable && onAdicionarItem ? (
                   <View className="p-gutter-md border-t border-light-surface-container bg-light-surface-container-low/40">
                     {addingItemCatId === cat.cod_categoria_checklist ? (
@@ -833,7 +826,6 @@ export function InspectionItemsTab({
         );
       })}
 
-      {/* Adicionar Nova Categoria na Vistoria */}
       {editable && onAdicionarCategoria ? (
         <View className="rounded-md bg-light-surface-container-lowest border border-dashed border-light-outline-variant p-gutter-md">
           {addingCategory ? (

@@ -1,6 +1,5 @@
 /// <reference types="nativewind/types" />
 
-// Fallback explícito para monorepos onde react-native-css-interop fica aninhado em node_modules/nativewind/node_modules
 declare module 'react-native' {
   interface ViewProps {
     className?: string;

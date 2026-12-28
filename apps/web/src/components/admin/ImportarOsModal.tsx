@@ -75,7 +75,6 @@ export function ImportarOsModal({
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
       >
-        {/* Header */}
         <div className="flex items-start justify-between gap-gutter-sm border-b border-light-surface-container pb-gutter-md">
           <div className="flex items-center gap-gutter-sm">
             <div className="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
@@ -121,7 +120,6 @@ export function ImportarOsModal({
           </div>
         )}
 
-        {/* Sistema de Origem */}
         <div className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-md text-light-on-surface">
             Sistema de Destino
@@ -148,7 +146,6 @@ export function ImportarOsModal({
           </div>
         </div>
 
-        {/* Tipo de Vínculo */}
         <div className="flex flex-col gap-gutter-xs">
           <span className="font-label text-label-md text-light-on-surface">
             Vincular a
@@ -181,7 +178,6 @@ export function ImportarOsModal({
           </div>
         </div>
 
-        {/* Número da OS / Orçamento */}
         <div className="flex flex-col gap-gutter-xs">
           <label
             htmlFor="import-os-number"
@@ -201,7 +197,6 @@ export function ImportarOsModal({
           />
         </div>
 
-        {/* Lock Notice */}
         <div className="rounded bg-status-info-bg text-on-status-info-bg px-gutter-sm py-gutter-sm flex items-start gap-gutter-sm">
           <span className="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">
             lock
@@ -212,7 +207,6 @@ export function ImportarOsModal({
           </span>
         </div>
 
-        {/* Footer */}
         <div className="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-surface-container">
           <button
             type="button"

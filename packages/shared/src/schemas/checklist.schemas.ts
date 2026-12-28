@@ -40,10 +40,6 @@ export const flagSimNaoSchema = z.enum(['S', 'N']);
 
 export const sistemaOrigemSchema = z.enum(['MECAUTO', 'AUTOSERV']);
 
-// ============================================================================
-// MODELOS DE CHECKLIST
-// ============================================================================
-
 export const criarModeloItemSchema = z.object({
   descricao: z.string().trim().min(2, 'Descrição do item é obrigatória').max(255),
   tipo_resposta: tipoRespostaSchema.default('CONFORME_NAO_CONFORME'),
@@ -69,10 +65,6 @@ export const criarModeloChecklistSchema = z.object({
 
 export type CriarModeloChecklistInput = z.infer<typeof criarModeloChecklistSchema>;
 
-// ============================================================================
-// CRIAÇÃO DE CHECKLIST
-// ============================================================================
-
 export const criarChecklistSchema = z.object({
   cod_modelo_checklist: z.coerce.number().int().positive('Modelo de checklist obrigatório'),
   cod_cliente: z.coerce.number().int().positive('Cliente obrigatório'),
@@ -91,10 +83,6 @@ export const criarChecklistSchema = z.object({
 
 export type CriarChecklistInput = z.infer<typeof criarChecklistSchema>;
 
-// ============================================================================
-// ATUALIZAÇÃO DA EXECUÇÃO (finalidade não pode ser alterada após criação)
-// ============================================================================
-
 export const atualizarChecklistCabecalhoSchema = z.object({
   km_atual: z.coerce.number().int().min(0).max(9_999_999).nullable().optional(),
   nivel_combustivel: nivelCombustivelSchema.nullable().optional(),
@@ -110,10 +98,6 @@ export const responderItemChecklistSchema = z.object({
 });
 
 export type ResponderItemChecklistInput = z.infer<typeof responderItemChecklistSchema>;
-
-// ============================================================================
-// CATEGORIAS E ITENS MANUAIS NA EXECUÇÃO
-// ============================================================================
 
 export const criarCategoriaExecucaoSchema = z.object({
   titulo: z.string().trim().min(2, 'Título da categoria é obrigatório').max(120),
@@ -131,7 +115,6 @@ export type AtualizarCategoriaExecucaoInput = z.infer<typeof atualizarCategoriaE
 
 export const criarItemExecucaoSchema = z.object({
   descricao: z.string().trim().min(2, 'Descrição do item é obrigatória').max(255),
-  /** tipo_resposta opcional (NULL = informativo/visual sem resposta obrigatória) */
   tipo_resposta: tipoRespostaSchema.nullable().optional().default(null),
   foto_obrigatoria: flagSimNaoSchema.default('N'),
   ordem: z.coerce.number().int().min(0).optional(),
@@ -147,10 +130,6 @@ export const atualizarItemExecucaoConfigSchema = z.object({
 });
 
 export type AtualizarItemExecucaoConfigInput = z.infer<typeof atualizarItemExecucaoConfigSchema>;
-
-// ============================================================================
-// FOTOS
-// ============================================================================
 
 export const EXTENSOES_FOTO_PERMITIDAS = ['jpg', 'jpeg', 'png', 'webp'] as const;
 export const MIME_TYPES_FOTO_PERMITIDOS = [
@@ -182,19 +161,11 @@ export const atualizarFotoChecklistSchema = z.object({
 
 export type AtualizarFotoChecklistInput = z.infer<typeof atualizarFotoChecklistSchema>;
 
-// ============================================================================
-// LINK PÚBLICO CLIENTE FINAL
-// ============================================================================
-
 export const finalizarPublicoSchema = z.object({
   observacao: z.string().trim().max(4000).nullable().optional(),
 });
 
 export type FinalizarPublicoInput = z.infer<typeof finalizarPublicoSchema>;
-
-// ============================================================================
-// IMPORTAÇÃO MECAUTO / AUTOSERV
-// ============================================================================
 
 export const importarChecklistSchema = z
   .object({
@@ -208,10 +179,6 @@ export const importarChecklistSchema = z
   );
 
 export type ImportarChecklistInput = z.infer<typeof importarChecklistSchema>;
-
-// ============================================================================
-// FILTROS DO DASHBOARD
-// ============================================================================
 
 export const listarChecklistsQuerySchema = z.object({
   q: z.string().trim().max(120).optional(),
@@ -229,10 +196,6 @@ export const listarChecklistsQuerySchema = z.object({
 });
 
 export type ListarChecklistsQuery = z.infer<typeof listarChecklistsQuerySchema>;
-
-// ============================================================================
-// CADASTRO / RESOLUÇÃO RÁPIDA DE VEÍCULO E CLIENTE
-// ============================================================================
 
 export const resolverVeiculoClienteSchema = z.object({
   placa: z

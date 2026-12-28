@@ -3,10 +3,6 @@ import { env } from '../config/env.js';
 import type { ChecklistRetentionService } from '../services/checklist-retention.service.js';
 import { createAppContainer } from '../container.js';
 
-/**
- * Agenda execução diária para remover checklists não concluídos e sem vínculo
- * de OS/Orçamento após o prazo de retenção, incluindo arquivos físicos no storage.
- */
 export function startRetentionWorker(retentionService: ChecklistRetentionService) {
   if (!env.retentionEnabled) {
     console.log('[Retenção Worker] Desabilitado via RETENTION_ENABLED=false');
@@ -30,7 +26,6 @@ export function startRetentionWorker(retentionService: ChecklistRetentionService
   });
 }
 
-// Permite execução avulsa via `npm run worker:retention --workspace=@checklist/api`
 if (process.argv[1]?.includes('retention.worker')) {
   const container = createAppContainer();
   container.services.retention

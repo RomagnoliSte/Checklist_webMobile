@@ -17,11 +17,6 @@ import type { ToastState } from '../components/ui/ToastBanner';
 
 export type ExecutionTabKey = 'items' | 'required-photos' | 'free-photos';
 
-/**
- * Hook de orquestração da execução do checklist na Web (SRP):
- * encapsula carregamento, mutações da API, validação de conclusão e upload de mídias,
- * mantendo ExecucaoChecklistPage focada exclusivamente na renderização da interface.
- */
 export function useChecklistExecution(checklistId: number) {
   const [checklist, setChecklist] = useState<ChecklistDetalhado | null>(null);
   const [loading, setLoading] = useState(true);

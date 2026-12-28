@@ -27,7 +27,6 @@ export function AdminImportacaoPage() {
   const [licenca, setLicenca] = useState<ModuloChecklistAcesso | null>(null);
   const [activeTab, setActiveTab] = useState<AdminTabKey>('elegiveis');
 
-  // Busca por placa específica (busca por cod_veiculo_cliente)
   const [placaQuery, setPlacaQuery] = useState('');
   const [filtroVeiculoAtivo, setFiltroVeiculoAtivo] = useState<{
     cod_veiculo_cliente: number;
@@ -194,7 +193,6 @@ export function AdminImportacaoPage() {
       />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-page-margin md:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
-        {/* Title & License Systems */}
         <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
           <div className="flex flex-col gap-gutter-xs">
             <h1 className="font-headline text-headline-md md:text-headline-lg text-light-on-surface">
@@ -219,7 +217,6 @@ export function AdminImportacaoPage() {
           )}
         </section>
 
-        {/* Vehicle Plate Lookup Bar */}
         <section className="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
           <form
             role="search"
@@ -271,7 +268,6 @@ export function AdminImportacaoPage() {
           )}
         </section>
 
-        {/* Segmented Control Tabs */}
         <nav
           aria-label="Seções de integração"
           className="bg-light-surface-container-high p-gutter-xs rounded-md grid grid-cols-3 gap-gutter-xs lg:max-w-2xl"
@@ -341,7 +337,6 @@ export function AdminImportacaoPage() {
           </div>
         )}
 
-        {/* TAB 1: Elegíveis para Importação */}
         {activeTab === 'elegiveis' &&
           (loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
@@ -436,7 +431,6 @@ export function AdminImportacaoPage() {
             </section>
           ))}
 
-        {/* TAB 2: Histórico de Importados */}
         {activeTab === 'importados' &&
           (importados.length === 0 ? (
             <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
@@ -519,10 +513,8 @@ export function AdminImportacaoPage() {
             </section>
           ))}
 
-        {/* TAB 3: Retenção & Limpeza Automática ( — 10 dias) */}
         {activeTab === 'retencao' && (
           <section className="flex flex-col gap-gutter-lg">
-            {/* Control Card */}
             <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
               <div className="flex items-start gap-gutter-md">
                 <div className="w-11 h-11 rounded bg-status-warning-bg text-on-status-warning-bg flex items-center justify-center shrink-0">
@@ -564,7 +556,6 @@ export function AdminImportacaoPage() {
               </button>
             </div>
 
-            {/* Checklists Monitorados */}
             <div className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
               <div className="px-gutter-md lg:px-gutter-lg py-gutter-md bg-light-surface-container-low border-b border-light-outline-variant flex items-center justify-between">
                 <h3 className="font-headline text-title-md text-light-on-surface">

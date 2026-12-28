@@ -109,7 +109,6 @@ export function DashboardScreen({
     setToast({ message, variant });
   }, []);
 
-  // Valida licença do módulo da oficina
   useEffect(() => {
     let cancelled = false;
     mobileApiClient.acesso
@@ -132,7 +131,6 @@ export function DashboardScreen({
     };
   }, []);
 
-  // Debounce leve para busca instantânea
   useEffect(() => {
     const timer = setTimeout(() => {
       setAppliedSearch(searchInput);
@@ -238,7 +236,6 @@ export function DashboardScreen({
 
   const listHeader = (
     <View className="gap-gutter-lg mb-gutter-md">
-      {/* Page Title & Summary Bar */}
       <View className="gap-gutter-xs">
         <View className="flex-row items-end justify-between gap-gutter-sm">
           <Text className="text-headline-md font-bold text-light-on-surface flex-1">
@@ -257,7 +254,6 @@ export function DashboardScreen({
         </Text>
       </View>
 
-      {/* Search Bar & Filter Pills */}
       <View className="gap-gutter-md">
         <View className="flex-row items-center rounded bg-light-surface-container-lowest border border-light-outline-variant pl-gutter-md overflow-hidden">
           <MaterialIcons
@@ -315,7 +311,6 @@ export function DashboardScreen({
         </ScrollView>
       </View>
 
-      {/* Error Alert */}
       {errorMsg ? (
         <View className="rounded-md bg-light-error-container border border-light-error p-gutter-md flex-row items-center justify-between gap-gutter-sm">
           <View className="flex-row items-center gap-gutter-sm flex-1">

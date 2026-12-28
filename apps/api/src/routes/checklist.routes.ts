@@ -84,7 +84,6 @@ export function createChecklistRouter(deps: {
     }),
   );
 
-  // Categorias e itens manuais durante a execução
   router.post(
     '/checklists/:codChecklist/categorias',
     asyncHandler(async (req, res) => {
@@ -187,7 +186,6 @@ export function createChecklistRouter(deps: {
     }),
   );
 
-  // Fotos
   router.post(
     '/checklists/:codChecklist/fotos',
     upload.single('foto'),
@@ -239,7 +237,6 @@ export function createChecklistRouter(deps: {
     }),
   );
 
-  // Finalização, cancelamento e gestão do link externo
   router.post(
     '/checklists/:codChecklist/concluir',
     asyncHandler(async (req, res) => {

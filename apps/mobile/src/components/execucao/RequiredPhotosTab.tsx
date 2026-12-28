@@ -88,7 +88,6 @@ export function RequiredPhotosTab({
 
   return (
     <View className="gap-gutter-md">
-      {/* Header Summary */}
       <View className="flex-row items-center justify-between gap-gutter-sm">
         <Text className="flex-1 text-body-md text-light-on-surface-variant">
           Capture os {totalRequired} ângulos obrigatórios para validação da vistoria.

@@ -168,7 +168,7 @@ node apps/api/dist/server.js
    node apps/api/dist/server.js
    ```
 
-Ao iniciar, a API escuta em `0.0.0.0:3333` e exibe no terminal o seu IP na rede local (ex.: `http://192.168.0.88:3333`).
+Ao iniciar, a API escuta em `0.0.0.0:3333` e exibe no terminal o seu IP na rede local (ex.: `http://192.168.1.50:3333`).
 
 ---
 

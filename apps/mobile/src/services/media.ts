@@ -5,10 +5,6 @@ export interface MobileCapturedPhoto {
   uri: string;
   name: string;
   type: 'image/jpeg';
-  /**
-   * Expo SDK 58 (`expo/fetch` WinterCG) exige `bytes()` em objetos passados via FormData
-   * (objetos legados com apenas `uri` lançam "Unsupported FormDataPart implementation").
-   */
   bytes: () => Uint8Array;
   width: number;
   height: number;
@@ -53,11 +49,6 @@ function normalizeLocalUri(uri: string): string {
   return `file://${uri}`;
 }
 
-/**
- * Redimensiona e comprime fotos capturadas no dispositivo móvel antes do envio à API
- * (essencial para oficinas com Wi-Fi/4G instável).
- * Retorna `bytes()` compatível com `expo/fetch` (Expo SDK 58) e `uri` para fallback.
- */
 export async function compressChecklistPhotoMobile(
   uri: string,
   maxWidth = 1600,

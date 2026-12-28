@@ -5,9 +5,6 @@ export interface TokenService {
   hash(token: string): string;
 }
 
-/**
- * Implementação criptográfica baseada em SHA-256 para tokens de acesso público.
- */
 export class CryptoTokenService implements TokenService {
   generate(): { token: string; hash: string } {
     const token = crypto.randomBytes(24).toString('base64url');

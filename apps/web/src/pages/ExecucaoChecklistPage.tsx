@@ -102,7 +102,6 @@ export function ExecucaoChecklistPage() {
       />
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-page-margin md:px-gutter-lg lg:px-gutter-xl py-gutter-md lg:py-gutter-lg flex flex-col gap-gutter-md lg:gap-gutter-lg">
-        {/* Read-only notice when CONCLUIDO / IMPORTADO / CANCELADO */}
         {!editable && (
           <div className="rounded-md bg-status-success-bg text-on-status-success-bg border border-status-success px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
             <div className="flex items-center gap-gutter-sm">
@@ -127,7 +126,6 @@ export function ExecucaoChecklistPage() {
           </div>
         )}
 
-        {/* Dados Gerais (KM, Combustível, Observação Geral e Ações) */}
         <section className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
             <div className="md:col-span-3 flex flex-col gap-gutter-xs">
@@ -246,7 +244,6 @@ export function ExecucaoChecklistPage() {
           </div>
         </section>
 
-        {/* Segmented Control Navigation Tabs */}
         <nav
           aria-label="Etapas da inspeção"
           className="bg-light-surface-container-high p-gutter-xs rounded-md grid grid-cols-3 gap-gutter-xs lg:max-w-2xl"
@@ -305,7 +302,6 @@ export function ExecucaoChecklistPage() {
           </button>
         </nav>
 
-        {/* Active Tab Panel */}
         {activeTab === 'items' && (
           <InspectionItemsTab
             categorias={checklist.categorias}

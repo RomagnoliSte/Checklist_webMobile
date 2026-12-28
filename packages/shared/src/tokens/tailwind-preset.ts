@@ -7,9 +7,6 @@ import {
   themeTransitions,
 } from './design-tokens.js';
 
-/**
- * Tailwind CSS / NativeWind Preset compartilhado entre apps/web e apps/mobile.
- */
 export const checklistTailwindPreset = {
   theme: {
     extend: {

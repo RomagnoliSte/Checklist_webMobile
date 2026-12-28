@@ -68,10 +68,6 @@ interface PersistedSnapshotV1 {
   fotos: FotoChecklist[];
 }
 
-/**
- * Repositório em memória com persistência opcional em arquivo JSON no disco (`DB_DRIVER=file`).
- * Mantém Web e App Mobile sincronizados entre reinícios sem exigir MySQL instalado localmente.
- */
 export class InMemoryChecklistRepository implements ChecklistRepository {
   private readonly persistenceFilePath: string | null;
   private readonly licencas = new Map<number, ModuloChecklistAcesso>();
@@ -357,7 +353,6 @@ export class InMemoryChecklistRepository implements ChecklistRepository {
       },
     );
 
-    // Seed dos 6 checklists realistas exibidos no Dashboard (REFERENCIAS_UI)
     const daysAgo = (days: number, minutesOffset = 0) =>
       new Date(Date.now() - days * 24 * 60 * 60 * 1000 - minutesOffset * 60 * 1000).toISOString();
 
@@ -511,7 +506,6 @@ export class InMemoryChecklistRepository implements ChecklistRepository {
           atualizado_em: cfg.criado_em,
         });
 
-        // Para 3 fotos enviadas, preenche Frente (1), Traseira (2) e Painel (5) como na UI de referência
         const deveTerFoto =
           cfg.fotosObrigatoriasEnviadas === 3
             ? ordem === 1 || ordem === 2 || ordem === 5
@@ -550,7 +544,6 @@ export class InMemoryChecklistRepository implements ChecklistRepository {
       }
     };
 
-    // 1. Honda Civic - ABC-1D23 (Em Andamento, OS #4821, 12/15 itens, 6 fotos, 80%)
     seedChecklist({
       cod_checklist: 1001,
       cod_cliente: 1,
@@ -568,7 +561,6 @@ export class InMemoryChecklistRepository implements ChecklistRepository {
       fotosLivres: 0,
     });
 
-    // 2. Toyota Corolla - BRA-2E19 (Entrada, Sem vínculo OS — criado há 7 dias -> Expira em 3 dias, 9/15 itens, 3/6 obrigatórias + 3 avarias)
     seedChecklist({
       cod_checklist: 1002,
       cod_cliente: 2,
@@ -586,7 +578,6 @@ export class InMemoryChecklistRepository implements ChecklistRepository {
       fotosLivres: 3,
     });
 
-    // 3. Volkswagen Nivus - QWE-9R45 (Saída, OS #4815, Concluído, 15/15 itens, 8 fotos, 100%)
     seedChecklist({
       cod_checklist: 1003,
       cod_cliente: 3,
@@ -604,7 +595,6 @@ export class InMemoryChecklistRepository implements ChecklistRepository {
       fotosLivres: 2,
     });
 
-    // 4. Fiat Strada - JKL-4M82 (Entrada, Orç. #1094, Link Cliente / AGUARDANDO_CLIENTE, 5/15 itens, 3 fotos, 33%)
     seedChecklist({
       cod_checklist: 1004,
       cod_cliente: 4,
@@ -622,7 +612,6 @@ export class InMemoryChecklistRepository implements ChecklistRepository {
       fotosLivres: 0,
     });
 
-    // 5. Jeep Compass - XYZ-7H10 (Entrada, Concluído, Sem vínculo OS — criado há 9 dias -> Expira em 1 dia, 15/15 itens, 9 fotos, 100%)
     seedChecklist({
       cod_checklist: 1005,
       cod_cliente: 5,
@@ -640,7 +629,6 @@ export class InMemoryChecklistRepository implements ChecklistRepository {
       fotosLivres: 3,
     });
 
-    // 6. Hyundai HB20 - MNO-3P64 (Saída, OS #4829, Em Andamento, 4/15 itens, 2 fotos, 27%)
     seedChecklist({
       cod_checklist: 1006,
       cod_cliente: 6,
@@ -796,7 +784,6 @@ export class InMemoryChecklistRepository implements ChecklistRepository {
       existente.veiculo.marca_modelo = input.marca_modelo;
       existente.cliente.nome = input.cliente_nome;
       if (telefoneNormalizado !== undefined && telefoneNormalizado !== null) {
-        // Só preenche/ajusta se informado; se já estiver ok mantém sem alterar
         if (existente.cliente.telefone !== telefoneNormalizado) {
           existente.cliente.telefone = telefoneNormalizado;
         }
@@ -961,9 +948,6 @@ export class InMemoryChecklistRepository implements ChecklistRepository {
     return { deleted: true };
   }
 
-  /**
-   * Clona o modelo para as tabelas de execução (`checklist`, `categoria_checklist`, `item_categoria_checklist`).
-   */
   async clonarModeloParaChecklist(
     input: CreateChecklistPersistenceInput,
   ): Promise<ChecklistDetalhado> {
@@ -1356,7 +1340,7 @@ export class InMemoryChecklistRepository implements ChecklistRepository {
     const nova: CategoriaChecklist = {
       cod_cicom: codCicom,
       cod_categoria_checklist: ++this.seqCategoria,
-      cod_modelo_categoria: null, // categoria manual
+      cod_modelo_categoria: null,
       cod_checklist: codChecklist,
       titulo: input.titulo,
       ordem: input.ordem,
@@ -1449,7 +1433,7 @@ export class InMemoryChecklistRepository implements ChecklistRepository {
     const novo: ItemCategoriaChecklist = {
       cod_cicom: codCicom,
       cod_item_categoria: ++this.seqItem,
-      cod_modelo_item: null, // item manual
+      cod_modelo_item: null,
       cod_categoria_checklist: codCategoria,
       descricao: input.descricao,
       tipo_resposta: input.tipo_resposta,
@@ -1492,7 +1476,7 @@ export class InMemoryChecklistRepository implements ChecklistRepository {
     if (patch.descricao !== undefined) item.descricao = patch.descricao;
     if (patch.tipo_resposta !== undefined) {
       if (item.tipo_resposta !== patch.tipo_resposta) {
-        item.resposta = null; // limpa resposta incompatível ao alterar o tipo
+        item.resposta = null;
       }
       item.tipo_resposta = patch.tipo_resposta;
     }

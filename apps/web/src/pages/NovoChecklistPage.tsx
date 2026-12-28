@@ -66,11 +66,9 @@ function formatKmInput(raw: string): string {
 export function NovoChecklistPage() {
   const navigate = useNavigate();
 
-  // Modelos disponíveis
   const [modelos, setModelos] = useState<ModeloChecklistCompleto[]>([]);
   const [selectedModeloId, setSelectedModeloId] = useState<number | null>(null);
 
-  // Dados Veículo e Cliente
   const [placa, setPlaca] = useState('');
   const [marcaModelo, setMarcaModelo] = useState('');
   const [kmInput, setKmInput] = useState('');
@@ -83,17 +81,13 @@ export function NovoChecklistPage() {
   } | null>(null);
   const [searchingPlate, setSearchingPlate] = useState(false);
 
-  // Tipo de Vistoria
   const [finalidade, setFinalidade] = useState<FinalidadeChecklist>('ENTRADA');
 
-  // Vínculo com OS / Orçamento
   const [osLinked, setOsLinked] = useState(true);
   const [osInput, setOsInput] = useState('');
 
-  // Modo de Preenchimento
   const [fillMode, setFillMode] = useState<FillMode>('workshop');
 
-  // UI Feedback
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
@@ -106,7 +100,6 @@ export function NovoChecklistPage() {
     setToast({ message, variant });
   }, []);
 
-  // Carrega modelos da oficina
   useEffect(() => {
     let cancelled = false;
     apiClient.modelos
@@ -131,7 +124,6 @@ export function NovoChecklistPage() {
     return filtered.length > 0 ? filtered : modelos;
   }, [modelos, tipoChecklist]);
 
-  // Auto-seleciona modelo compatível ao alternar modo Oficina vs Link Cliente
   useEffect(() => {
     const first = modelosCompativeis[0];
     if (!first) return;
@@ -222,8 +214,6 @@ export function NovoChecklistPage() {
 
     setSubmitting(true);
     try {
-      // Resolve ou cadastra o veículo/cliente para garantir cod_veiculo_cliente
-      // Também atualiza o cadastro se o telefone foi preenchido/ajustado
       const resolved = await apiClient.veiculos.resolverOuCadastrar({
         placa: trimmedPlate,
         marca_modelo: marcaModelo.trim(),
@@ -233,7 +223,6 @@ export function NovoChecklistPage() {
       const codVeiculo = resolved.veiculo.cod_veiculo_cliente;
       const codCliente = resolved.cliente.cod_cliente;
 
-      // Clona modelo e cria checklist
       const response = await apiClient.checklists.criar({
         cod_modelo_checklist: selectedModeloId,
         cod_cliente: codCliente,
@@ -285,7 +274,6 @@ export function NovoChecklistPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface">
-      {/* Sticky Task Flow Header */}
       <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
         <div className="max-w-5xl mx-auto px-page-margin md:px-gutter-lg lg:px-gutter-xl py-gutter-sm lg:py-gutter-md flex items-center justify-between gap-gutter-sm">
           <div className="flex items-center gap-gutter-sm">
@@ -319,7 +307,6 @@ export function NovoChecklistPage() {
         </div>
       </header>
 
-      {/* Main Responsive Form: 1 col Mobile/Tablet, 2 cols (7/5) Desktop */}
       <form
         onSubmit={(e) => void handleSubmit(e)}
         className="flex-1 w-full max-w-2xl lg:max-w-5xl mx-auto px-page-margin md:px-gutter-lg lg:px-gutter-xl py-gutter-lg lg:py-gutter-xl pb-28 lg:pb-gutter-xl"
@@ -337,9 +324,7 @@ export function NovoChecklistPage() {
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
-          {/* Left Column (7 cols on desktop): Veículo/Cliente + Vínculo OS */}
           <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
-            {/* Section 1: Veículo e Cliente */}
             <section className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
               <div className="flex items-center justify-between gap-gutter-sm">
                 <div className="flex items-center gap-gutter-sm">
@@ -363,7 +348,6 @@ export function NovoChecklistPage() {
                 )}
               </div>
 
-              {/* Placa + Buscar */}
               <div className="flex flex-col gap-gutter-xs">
                 <label
                   htmlFor="input-plate"
@@ -447,7 +431,6 @@ export function NovoChecklistPage() {
                 </div>
               </div>
 
-              {/* Nível de Combustível em frações do tanque */}
               {fillMode !== 'client' && (
                 <div className="flex flex-col gap-gutter-xs">
                   <span className="font-label text-label-lg text-light-on-surface">
@@ -520,7 +503,6 @@ export function NovoChecklistPage() {
               </div>
             </section>
 
-            {/* Section 3 (on desktop under Left Column): Vínculo com OS / Orçamento */}
             <section className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
               <div className="flex items-center gap-gutter-sm">
                 <span
@@ -593,9 +575,7 @@ export function NovoChecklistPage() {
             </section>
           </div>
 
-          {/* Right Column (5 cols on desktop): Tipo de Vistoria + Modo + Desktop CTA */}
           <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
-            {/* Section 2: Tipo de Vistoria */}
             <section className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
               <div className="flex items-center gap-gutter-sm">
                 <span
@@ -674,7 +654,6 @@ export function NovoChecklistPage() {
               </div>
             </section>
 
-            {/* Section 4: Quem vai preencher? + Modelo + Desktop CTA */}
             <section className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
               <div className="flex items-center gap-gutter-sm">
                 <span
@@ -768,7 +747,6 @@ export function NovoChecklistPage() {
                 </button>
               </div>
 
-              {/* Modelo de Checklist a ser clonado */}
               {modelosCompativeis.length > 0 && (
                 <div className="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-surface-container">
                   <label
@@ -792,7 +770,6 @@ export function NovoChecklistPage() {
                 </div>
               )}
 
-              {/* Desktop inline primary CTA */}
               <button
                 type="submit"
                 disabled={submitting}
@@ -808,7 +785,6 @@ export function NovoChecklistPage() {
         </div>
       </form>
 
-      {/* Fixed Bottom CTA (Mobile & Tablet) */}
       <footer className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant">
         <div className="max-w-2xl mx-auto px-page-margin md:px-gutter-lg py-gutter-md">
           <button
@@ -825,7 +801,6 @@ export function NovoChecklistPage() {
         </div>
       </footer>
 
-      {/* Modal Link Público Gerado */}
       <LinkGeradoModal
         info={linkGerado}
         onClose={() => {
@@ -834,7 +809,6 @@ export function NovoChecklistPage() {
         }}
       />
 
-      {/* Toast Notification */}
       <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
     </div>
   );

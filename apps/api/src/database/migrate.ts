@@ -7,10 +7,6 @@ import { env } from '../config/env.js';
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const migrationsDir = path.resolve(currentDir, '../../database/migrations');
 
-/**
- * Executa todas as migrations SQL em ordem alfabética (001, 002, 003...)
- * de forma idempotente, registrando histórico em `schema_migrations`.
- */
 export async function runMigrations(): Promise<string[]> {
   const bootstrapConn = await mysql.createConnection({
     host: env.db.host,

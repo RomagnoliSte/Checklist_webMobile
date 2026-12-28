@@ -1,4 +1,3 @@
-/** @type {import('tailwindcss').Config} */
 const checklistPreset = require('@checklist/shared/tailwind-preset');
 
 module.exports = {

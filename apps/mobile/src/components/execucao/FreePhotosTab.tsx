@@ -120,7 +120,6 @@ export function FreePhotosTab({
                   <Text className="text-label-md font-semibold text-light-on-surface-variant">
                     Observação da avaria
                   </Text>
-                  {/* Botão de exclusão alinhado diretamente com o campo de texto */}
                   <View className="flex-row items-center gap-gutter-sm">
                     <TextInput
                       editable={editable}

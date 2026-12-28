@@ -6,10 +6,6 @@ import {
 import { AppError } from '../errors/app-error.js';
 import type { ChecklistExecutionRepository } from '../repositories/contracts.js';
 
-/**
- * Responsabilidade única: vinculação e travamento de checklists concluídos
- * para integração com MECAUTO / AUTOSERV (OS ou Orçamento).
- */
 export class ChecklistImportService {
   constructor(private readonly executions: ChecklistExecutionRepository) {}
 

@@ -50,7 +50,6 @@ export function ChecklistCard({
   return (
     <article className="h-full flex flex-col justify-between gap-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md hover:border-light-secondary transition-colors duration-state-change ease-state-change">
       <div className="flex flex-col gap-gutter-md">
-        {/* Card Header: Vehicle + Plate, Client, Finalidade */}
         <header className="flex items-start justify-between gap-gutter-sm">
           <div className="flex flex-col gap-gutter-xs min-w-0">
             <h2 className="font-headline text-title-md text-light-on-surface font-bold">
@@ -64,7 +63,6 @@ export function ChecklistCard({
           <FinalidadeBadge finalidade={checklist.finalidade} />
         </header>
 
-        {/* Link / OS / Expiration + Status Badge */}
         <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
           {!temVinculo && checklist.dias_para_expiracao !== null ? (
             <>
@@ -103,7 +101,6 @@ export function ChecklistCard({
           )}
         </div>
 
-        {/* Progress Bar */}
         <div className="flex flex-col gap-gutter-xs">
           <div className="flex items-center justify-between gap-gutter-sm">
             <span className="font-body text-body-sm text-light-on-surface-variant tabular-nums">
@@ -122,7 +119,6 @@ export function ChecklistCard({
         </div>
       </div>
 
-      {/* Footer Actions */}
       <footer className="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-surface-container">
         {isConcluido ? (
           <>

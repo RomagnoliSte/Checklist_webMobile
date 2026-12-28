@@ -12,9 +12,6 @@ declare global {
   }
 }
 
-/**
- * Factory com injeção de dependência (ISP + DIP): depende apenas de LicenseRepository.
- */
 export function createModuleAccessMiddleware(licenseRepo: LicenseRepository): RequestHandler {
   return async (req: Request, _res: Response, next: NextFunction): Promise<void> => {
     try {

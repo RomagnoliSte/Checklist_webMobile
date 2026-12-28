@@ -224,7 +224,6 @@ export function ModeloEditorModal({
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden"
       >
-        {/* Modal Header */}
         <div className="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-md bg-light-surface-container-low">
           <div>
             <h2
@@ -250,7 +249,6 @@ export function ModeloEditorModal({
           </button>
         </div>
 
-        {/* Scrollable Body */}
         <div className="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-lg">
           {errorMsg && (
             <div
@@ -264,7 +262,6 @@ export function ModeloEditorModal({
             </div>
           )}
 
-          {/* Dados Gerais */}
           <section className="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
             <div className="md:col-span-6 flex flex-col gap-gutter-xs">
               <label
@@ -340,7 +337,6 @@ export function ModeloEditorModal({
             </div>
           </section>
 
-          {/* Categorias e Itens */}
           <section className="flex flex-col gap-gutter-md">
             <div className="flex items-center justify-between gap-gutter-sm">
               <h3 className="font-headline text-title-md text-light-on-surface">
@@ -365,7 +361,6 @@ export function ModeloEditorModal({
                 key={cat.key}
                 className="rounded-md border border-light-outline-variant bg-light-surface overflow-hidden"
               >
-                {/* Category Header */}
                 <div className="px-gutter-md py-gutter-sm bg-light-surface-container-low border-b border-light-outline-variant flex items-center gap-gutter-sm">
                   <span className="font-mono text-mono-sm text-light-on-surface-variant shrink-0">
                     #{catIdx + 1}
@@ -422,7 +417,6 @@ export function ModeloEditorModal({
                   </div>
                 </div>
 
-                {/* Items List */}
                 <div className="p-gutter-md flex flex-col gap-gutter-sm">
                   {cat.itens.map((item, itemIdx) => {
                     const isFotoType = item.tipo_resposta === 'FOTO';
@@ -596,7 +590,6 @@ export function ModeloEditorModal({
           </section>
         </div>
 
-        {/* Modal Footer */}
         <div className="px-gutter-lg py-gutter-md border-t border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-end gap-gutter-sm">
           <button
             type="button"

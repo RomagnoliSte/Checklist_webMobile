@@ -74,10 +74,6 @@ function createRepository(storage: StorageService): ChecklistRepository {
   );
 }
 
-/**
- * Composition Root (Dependency Inversion Principle):
- * único ponto onde implementações concretas são instanciadas e conectadas às abstrações.
- */
 export function createAppContainer(overrides?: {
   storage?: StorageService;
   tokens?: TokenService;

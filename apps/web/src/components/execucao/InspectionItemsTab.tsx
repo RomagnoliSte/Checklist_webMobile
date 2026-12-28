@@ -113,16 +113,13 @@ export function InspectionItemsTab({
   const [openNotes, setOpenNotes] = useState<Record<number, boolean>>({});
   const [noteDrafts, setNoteDrafts] = useState<Record<number, string>>({});
 
-  // Nova categoria manual
   const [showAddCategory, setShowAddCategory] = useState(false);
   const [newCategoryTitle, setNewCategoryTitle] = useState('');
   const [addingCategory, setAddingCategory] = useState(false);
 
-  // Edição rápida de título da categoria
   const [editingCatId, setEditingCatId] = useState<number | null>(null);
   const [editingCatTitle, setEditingCatTitle] = useState('');
 
-  // Novo item manual dentro de uma categoria
   const [addingItemCatId, setAddingItemCatId] = useState<number | null>(null);
   const [newItemDesc, setNewItemDesc] = useState('');
   const [newItemType, setNewItemType] = useState<TipoRespostaExecucao>('CONFORME_NAO_CONFORME');
@@ -172,7 +169,6 @@ export function InspectionItemsTab({
 
   return (
     <section role="tabpanel" aria-label="Itens de Inspeção" className="flex flex-col gap-gutter-md">
-      {/* Barra de inclusão de nova categoria durante a execução */}
       {editable && onAddCategory && (
         <div className="flex flex-col gap-gutter-sm">
           {!showAddCategory ? (
@@ -254,7 +250,6 @@ export function InspectionItemsTab({
               key={cat.cod_categoria_checklist}
               className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden"
             >
-              {/* Accordion Header */}
               <div
                 className={`px-gutter-md lg:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm bg-light-surface-container-low ${
                   isExpanded ? 'border-b border-light-outline-variant' : ''
@@ -389,7 +384,6 @@ export function InspectionItemsTab({
                     const isManualItem = item.cod_modelo_item === null;
                     const isHighlightedAnswer = highlightedAnswerIds?.has(item.cod_item_categoria);
 
-                    // Item do tipo FOTO: aparece de forma informativa orientando usar a aba de Fotos Obrigatórias
                     if (item.tipo_resposta === 'FOTO') {
                       const hasPhoto = item.fotos.length > 0;
                       return (
@@ -486,7 +480,6 @@ export function InspectionItemsTab({
                         }`}
                       >
                         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-sm lg:gap-gutter-lg">
-                          {/* Item Title + Badges + Mobile Action Buttons */}
                           <div className="flex items-center justify-between gap-gutter-sm flex-1">
                             <div className="flex flex-wrap items-center gap-gutter-xs">
                               <span className="font-body text-body-md text-light-on-surface">
@@ -559,7 +552,6 @@ export function InspectionItemsTab({
                             </div>
                           </div>
 
-                          {/* Status Controls + Desktop Note/Delete Buttons */}
                           <div className="flex items-center gap-gutter-sm lg:shrink-0">
                             {item.tipo_resposta === null ? (
                               <span className="font-body text-body-sm text-light-on-surface-variant">
@@ -703,7 +695,6 @@ export function InspectionItemsTab({
                     );
                   })}
 
-                  {/* Adicionar item manual dentro desta categoria */}
                   {editable && onAddItem && (
                     <div className="px-gutter-md lg:px-gutter-lg py-gutter-sm bg-light-surface/60">
                       {addingItemCatId !== cat.cod_categoria_checklist ? (

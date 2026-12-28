@@ -49,7 +49,6 @@ export function LinkGeradoModal({ info, onClose }: LinkGeradoModalProps) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2400);
     } catch {
-      // Fallback silencioso se clipboard API indisponível
     }
   };
 

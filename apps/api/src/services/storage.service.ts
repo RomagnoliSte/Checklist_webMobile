@@ -21,9 +21,6 @@ export interface StorageService {
   resolvePublicUrl(chave: string): string;
 }
 
-/**
- * Implementação local para desenvolvimento; grava apenas a chave e metadados no banco.
- */
 export class LocalStorageService implements StorageService {
   constructor(private readonly baseDir: string = env.localUploadDir) {}
 
@@ -76,10 +73,6 @@ export interface S3StorageConfig {
   bearerToken?: string;
 }
 
-/**
- * Adapter S3/MinIO compatível via HTTP/endpoint configurável.
- * Valida o endpoint no construtor para garantir conformidade com LSP.
- */
 export class S3CompatibleStorageService implements StorageService {
   private readonly endpoint: string;
   private readonly bucket: string;

@@ -198,7 +198,6 @@ export function ExecucaoChecklistScreen({
           </View>
         ) : null}
 
-        {/* Dados da Vistoria & Ações */}
         <View className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
           <Pressable
             onPress={() => setDetailsOpen((prev) => !prev)}
@@ -351,7 +350,6 @@ export function ExecucaoChecklistScreen({
           ) : null}
         </View>
 
-        {/* Segmented Control Navigation Tabs */}
         <View className="bg-light-surface-container-high p-gutter-xs rounded-md flex-row gap-gutter-xs">
           <Pressable
             accessibilityRole="tab"

@@ -22,10 +22,6 @@ import type {
 import type { StorageService } from './storage.service.js';
 import type { TokenService } from './token.service.js';
 
-/**
- * Responsabilidade única: ciclo de vida e execução do checklist na oficina
- * (criação/clonagem, cabeçalho, respostas, categorias/itens manuais, conclusão e cancelamento).
- */
 export class ChecklistExecutionService {
   constructor(
     private readonly templates: TemplateRepository,

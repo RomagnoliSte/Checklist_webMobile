@@ -161,12 +161,10 @@ export function createChecklistApiClient(config: ApiClientConfig) {
   }
 
   return {
-    /** Verifica status da licença do módulo Checklist Online */
     acesso: {
       verificarModulo: () => request<ModuloChecklistAcesso>('/api/v1/acesso/modulo-checklist'),
     },
 
-    /** Consulta e cadastro rápido de veículo/cliente por placa */
     veiculos: {
       buscarPorPlaca: (placa: string) =>
         request<VeiculoClienteCadastro>('/api/v1/veiculos/buscar', {
@@ -179,7 +177,6 @@ export function createChecklistApiClient(config: ApiClientConfig) {
         }),
     },
 
-    /** CRUD de Modelos de Checklist */
     modelos: {
       listar: () => request<ModeloChecklistCompleto[]>('/api/v1/modelos'),
       obter: (codModeloChecklist: number) =>
@@ -200,7 +197,6 @@ export function createChecklistApiClient(config: ApiClientConfig) {
         }),
     },
 
-    /** Operações da Oficina (Web + Mobile) */
     checklists: {
       listar: (query?: Partial<ListarChecklistsQuery>) =>
         request<PaginatedResponse<ChecklistResumoCard>>('/api/v1/checklists', {
@@ -339,7 +335,6 @@ export function createChecklistApiClient(config: ApiClientConfig) {
         }),
     },
 
-    /** Fluxo Público do Cliente Final (apenas fotos + até 5 fotos extras) */
     publico: {
       obterPorToken: (token: string) =>
         request<PublicChecklistView>(`/api/v1/public/checklists/${encodeURIComponent(token)}`, {
@@ -387,7 +382,6 @@ export function createChecklistApiClient(config: ApiClientConfig) {
         ),
     },
 
-    /** Integração de Importação no MECAUTO / AUTOSERV */
     integracao: {
       listarElegiveisPorVeiculo: (codVeiculoCliente: number) =>
         request<ChecklistResumoCard[]>(
@@ -401,7 +395,6 @@ export function createChecklistApiClient(config: ApiClientConfig) {
         }),
     },
 
-    /** Rotina Administrativa de Retenção (10 dias) */
     admin: {
       executarLimpezaRetencao: () =>
         request<LimpezaRetencaoResultado>('/api/v1/admin/jobs/retencao-limpeza', {

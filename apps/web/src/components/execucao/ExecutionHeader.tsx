@@ -44,7 +44,6 @@ export function ExecutionHeader({
   return (
     <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
       <div className="max-w-6xl mx-auto px-page-margin md:px-gutter-lg lg:px-gutter-xl py-gutter-sm lg:py-gutter-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-sm lg:gap-gutter-xl">
-        {/* Top Row (Mobile/Tablet) / Left (Desktop): Back + Vehicle Info + Mobile CTA */}
         <div className="flex items-center justify-between gap-gutter-sm lg:shrink-0">
           <div className="flex items-center gap-gutter-sm min-w-0">
             <Link
@@ -67,7 +66,6 @@ export function ExecutionHeader({
             </div>
           </div>
 
-          {/* Mobile/Tablet Finalizar CTA */}
           <div className="lg:hidden shrink-0">
             {editable ? (
               <button
@@ -89,7 +87,6 @@ export function ExecutionHeader({
           </div>
         </div>
 
-        {/* Center: Overall Progress Bar */}
         <div className="flex-1 lg:max-w-md flex items-center gap-gutter-sm">
           <div className="flex-1 h-2 rounded-full bg-light-surface-container-high overflow-hidden">
             <div
@@ -102,7 +99,6 @@ export function ExecutionHeader({
           </span>
         </div>
 
-        {/* Desktop Finalizar CTA */}
         <div className="hidden lg:flex shrink-0">
           {editable ? (
             <button

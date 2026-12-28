@@ -119,10 +119,6 @@ export class MySqlChecklistRepository implements ChecklistRepository {
     }
   }
 
-  // ==========================================================================
-  // LICENÇA DO MÓDULO
-  // ==========================================================================
-
   async obterLicencaModulo(codCicom: number): Promise<ModuloChecklistAcesso | null> {
     const [rows] = await this.pool.query<RowDataPacket[]>(
       `SELECT cod_cicom, oficina_nome, modulo_checklist_ativo, possui_autoserv, possui_mecauto
@@ -144,10 +140,6 @@ export class MySqlChecklistRepository implements ChecklistRepository {
       sistemas_ativos: sistemas,
     };
   }
-
-  // ==========================================================================
-  // VEÍCULOS E CLIENTES
-  // ==========================================================================
 
   async buscarVeiculoPorPlaca(
     codCicom: number,
@@ -257,10 +249,6 @@ export class MySqlChecklistRepository implements ChecklistRepository {
       };
     });
   }
-
-  // ==========================================================================
-  // MODELOS DE CHECKLIST
-  // ==========================================================================
 
   private async hydrateModelos(
     codCicom: number,
@@ -524,7 +512,6 @@ export class MySqlChecklistRepository implements ChecklistRepository {
       );
       const insertedChecklistId = Number(chkRes.insertId);
 
-      // Clona categorias e itens do modelo para as tabelas de execução
       for (const modCat of input.modelo.categorias) {
         const [catRes] = await conn.query<ResultSetHeader>(
           `INSERT INTO categoria_checklist

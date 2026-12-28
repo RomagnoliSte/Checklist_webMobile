@@ -20,10 +20,6 @@ export interface ImageValidatorService {
   }): ValidatedImageResult;
 }
 
-/**
- * Valida uploads de imagens combinando filtro de cabeçalho e verificação real
- * via magic bytes (JPG, PNG, WEBP).
- */
 export class MagicBytesImageValidator implements ImageValidatorService {
   private normalizeMimeType(raw?: string): string {
     const base = (raw ?? '').split(';')[0]?.trim().toLowerCase() ?? '';

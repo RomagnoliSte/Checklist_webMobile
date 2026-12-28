@@ -6,13 +6,9 @@ import { createPublicChecklistRouter } from './public-checklist.routes.js';
 import { createTemplateRouter } from './template.routes.js';
 import { createVehicleRouter } from './vehicle.routes.js';
 
-/**
- * Agregador de rotas v1 (SRP + DIP): delega cada subdomínio ao seu router dedicado.
- */
 export function createV1Router(container: AppContainer): Router {
   const v1Router = Router();
 
-  // Rotas públicas do cliente final (autenticadas exclusivamente pelo token da URL)
   v1Router.use(
     createPublicChecklistRouter(
       container.services.publicChecklist,
@@ -20,7 +16,6 @@ export function createV1Router(container: AppContainer): Router {
     ),
   );
 
-  // Rotas autenticadas da oficina (isoladas por cod_cicom)
   const workshopRouter = Router();
   workshopRouter.use(container.middlewares.moduleAccess);
 

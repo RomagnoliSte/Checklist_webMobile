@@ -14,10 +14,6 @@ export interface AdicionarFotoInput {
   descricao: string | null;
 }
 
-/**
- * Responsabilidade única: gestão de fotos vinculadas e livres em um checklist
- * (gravação no storage externo, atualização de legendas e remoção sincronizada).
- */
 export class ChecklistPhotoService {
   constructor(
     private readonly executions: ChecklistExecutionRepository,

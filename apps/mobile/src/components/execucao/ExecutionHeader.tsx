@@ -48,7 +48,6 @@ export function ExecutionHeader({
   return (
     <View className="bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-sm gap-gutter-sm">
       <View className="flex-row items-center justify-between gap-gutter-sm">
-        {/* Back + Vehicle Info */}
         <View className="flex-row items-center gap-gutter-sm flex-1">
           <Pressable
             accessibilityRole="button"
@@ -79,7 +78,6 @@ export function ExecutionHeader({
           </View>
         </View>
 
-        {/* Finalizar CTA or Read-only Status */}
         {editable ? (
           <Pressable
             accessibilityRole="button"
@@ -105,7 +103,6 @@ export function ExecutionHeader({
         )}
       </View>
 
-      {/* Overall Progress Bar */}
       <View className="flex-row items-center gap-gutter-sm">
         <View className="flex-1 h-2 rounded-full bg-light-surface-container-high overflow-hidden">
           <View

@@ -1,21 +1,13 @@
-/**
- * Tipos e Interfaces TypeScript espelhando a modelagem de dados
- * do módulo Checklist Veicular (MECAUTO / AUTOSERV).
- */
-
 export type TipoVeiculo = 'CARRO' | 'MOTO' | 'CAMINHAO' | 'UTILITARIO' | 'OUTRO';
 
-/** Tipos de resposta aceitos nos modelos e itens */
 export type TipoRespostaItem =
   | 'SIM_NAO'
   | 'CONFORME_NAO_CONFORME'
   | 'FOTO'
   | 'TEXTO';
 
-/** Na execução, tipo_resposta pode ser NULL (item informativo/visual) */
 export type TipoRespostaExecucao = TipoRespostaItem | null;
 
-/** Frações pré-definidas do nível de combustível */
 export type NivelCombustivel = 'RESERVA' | '1/4' | '1/2' | '3/4' | 'CHEIO';
 
 export const NIVEIS_COMBUSTIVEL: readonly NivelCombustivel[] = [
@@ -34,25 +26,17 @@ export type SituacaoChecklist =
   | 'IMPORTADO'
   | 'CANCELADO';
 
-/** Modo de execução: COMPLETO (oficina) ou APENAS_FOTOS (link público do cliente final) */
 export type TipoChecklist = 'COMPLETO' | 'APENAS_FOTOS';
 
-/** Finalidade imutável da execução (apenas ENTRADA ou SAIDA) */
 export type FinalidadeChecklist = 'ENTRADA' | 'SAIDA';
 
 export type FlagSimNao = 'S' | 'N';
 
 export type SistemaOrigem = 'MECAUTO' | 'AUTOSERV';
 
-/** Respostas válidas para CONFORME_NAO_CONFORME */
 export type RespostaInspecaoPadrao = 'OK' | 'ATENCAO' | 'CRITICO' | 'NA';
 
-/** Respostas válidas para SIM_NAO */
 export type RespostaSimNao = 'SIM' | 'NAO';
-
-// ============================================================================
-// 1. TABELAS DE MODELO (Templates configurados por cod_cicom)
-// ============================================================================
 
 export interface ModeloChecklist {
   cod_cicom: number;
@@ -95,10 +79,6 @@ export interface ModeloChecklistCompleto extends ModeloChecklist {
   categorias: ModeloCategoriaComItens[];
 }
 
-// ============================================================================
-// 2. TABELAS DE EXECUÇÃO (Réplica do modelo + itens/categorias manuais)
-// ============================================================================
-
 export interface Checklist {
   cod_cicom: number;
   cod_checklist: number;
@@ -125,7 +105,6 @@ export interface Checklist {
 export interface CategoriaChecklist {
   cod_cicom: number;
   cod_categoria_checklist: number;
-  /** NULL quando adicionada manualmente durante a execução */
   cod_modelo_categoria: number | null;
   cod_checklist: number;
   titulo: string;
@@ -137,11 +116,9 @@ export interface CategoriaChecklist {
 export interface ItemCategoriaChecklist {
   cod_cicom: number;
   cod_item_categoria: number;
-  /** NULL quando adicionado manualmente durante a execução */
   cod_modelo_item: number | null;
   cod_categoria_checklist: number;
   descricao: string;
-  /** NULL indica item apenas informativo/visual (sem obrigatoriedade de resposta) */
   tipo_resposta: TipoRespostaExecucao;
   resposta: string | null;
   foto_obrigatoria: FlagSimNao;
@@ -155,20 +132,14 @@ export interface FotoChecklist {
   cod_cicom: number;
   cod_foto_checklist: number;
   cod_checklist: number;
-  /** NULL ou -1 indica foto livre / avaria */
   cod_item_categoria: number | null;
   chave: string;
   extensao: string;
   descricao: string | null;
-  /** URL assinada ou resolvida para exibição no cliente Web/Mobile */
   url?: string;
   criado_em: string;
   atualizado_em: string;
 }
-
-// ============================================================================
-// 3. DTOs DE DOMÍNIO E INTEGRAÇÃO (MECAUTO / AUTOSERV)
-// ============================================================================
 
 export interface VeiculoResumo {
   cod_veiculo_cliente: number;
@@ -237,10 +208,6 @@ export interface ChecklistResumoCard {
   atualizado_em: string;
 }
 
-/**
- * Payload público retornado ao cliente final no link APENAS_FOTOS.
- * Nunca expõe token_acesso_hash nem dados técnicos internos (km_atual, nivel_combustivel).
- */
 export interface PublicChecklistView {
   cod_checklist: number;
   oficina_nome: string;
@@ -257,13 +224,11 @@ export interface PublicChecklistView {
     foto_obrigatoria: FlagSimNao;
     fotos: FotoChecklist[];
   }>;
-  /** Fotos avulsas/extras opcionais enviadas pelo cliente (limite padrão: 5) */
   fotos_livres: FotoChecklist[];
   limite_fotos_extras: number;
   progresso: ProgressoChecklist;
 }
 
-/** Licença do módulo Checklist Online da empresa */
 export interface ModuloChecklistAcesso {
   cod_cicom: number;
   oficina_nome: string;

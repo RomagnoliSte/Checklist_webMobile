@@ -129,7 +129,6 @@ export function AdminModelosPage() {
       />
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-page-margin md:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
-        {/* Title + Context */}
         <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
           <div className="flex flex-col gap-gutter-xs">
             <h1 className="font-headline text-headline-md md:text-headline-lg text-light-on-surface">
@@ -147,7 +146,6 @@ export function AdminModelosPage() {
           </span>
         </section>
 
-        {/* Search + Filter Chips */}
         <section className="flex flex-col gap-gutter-md">
           <div className="relative flex items-center w-full lg:max-w-xl rounded bg-light-surface-container-lowest border border-light-outline-variant focus-within:border-light-primary focus-within:ring-1 focus-within:ring-light-primary">
             <span
@@ -209,7 +207,6 @@ export function AdminModelosPage() {
           </div>
         )}
 
-        {/* Models List */}
         {loading ? (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
             {[0, 1].map((idx) => (
@@ -283,7 +280,6 @@ export function AdminModelosPage() {
                     </div>
                   </header>
 
-                  {/* Metrics */}
                   <div className="flex flex-wrap items-center gap-gutter-md rounded bg-light-surface-container-low border border-light-surface-container px-gutter-md py-gutter-sm">
                     <span className="font-body text-body-sm text-light-on-surface tabular-nums">
                       <strong>{modelo.categorias.length}</strong> categorias
@@ -302,7 +298,6 @@ export function AdminModelosPage() {
                     </span>
                   </div>
 
-                  {/* Expandable Structure Preview */}
                   <div>
                     <button
                       type="button"
@@ -348,7 +343,6 @@ export function AdminModelosPage() {
                     )}
                   </div>
 
-                  {/* Card Footer Actions */}
                   <footer className="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-surface-container">
                     <button
                       type="button"

@@ -18,7 +18,6 @@ export function DashboardHeader({
   return (
     <View className="bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md gap-gutter-sm">
       <View className="flex-row items-center justify-between gap-gutter-sm">
-        {/* Left: Logo + Title */}
         <View className="flex-row items-center gap-gutter-sm flex-1">
           <View className="w-10 h-10 rounded bg-light-primary items-center justify-center">
             <MaterialIcons
@@ -43,7 +42,6 @@ export function DashboardHeader({
           </View>
         </View>
 
-        {/* Right: Primary CTA */}
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Novo Checklist"
@@ -57,7 +55,6 @@ export function DashboardHeader({
         </Pressable>
       </View>
 
-      {/* CODIGO CICOM Workshop Badge */}
       <View className="flex-row items-center">
         <View className="flex-row items-center gap-gutter-xs rounded px-gutter-sm py-gutter-xs bg-badge-neutral-bg border border-light-outline-variant">
           <MaterialIcons
